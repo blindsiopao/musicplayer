@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+/* music player skin by vitanica, fixed by chatgpt */
+
+#musicplayer {
+  position: fixed;
+  z-index: 99;
+  bottom: 0;
+  margin-bottom: 15px;
+  left: 0;
+  margin-left: calc(25px + 15px);
+  display: flex;
+  transition: all 0.7s ease;
+}
+
+#musicplayer > *,
+.play > * {
+  align-self: center;
+}
+
+.roundthing {
+  width: 31px;
+  height: 31px;
+  border-radius: 100%;
+  background: #000;
+}
+
+.roundthing img {
+  margin: 8px;
+  width: 15px;
+}
+
+.midline {
+  width: 0px;
+  height: 3px;
+  background: #000;
+  transition: all 0.4s ease;
+  transition-delay: 0.9s;
+}
+
+#musicplayer:hover .midline {
+  width: 20px;
+  transition-delay: 0s;
+}
+
+.play {
+  display: flex;
+  min-width: 124px;
+  height: 31px;
+  text-align: left;
+  padding: 0px 10px;
+  background: #eee;
+  border-left: 3px solid #000;
+  color: #000;
+  opacity: 0;
+  transition: all 0.4s ease;
+  transition-delay: 0.4s;
+}
+
+.music-controls,
+.music-controls > * {
+  user-select: none;
+  width: 11px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pausee {
+  display: none;
+}
+
+.playtext {
+  margin-left: 8px;
+  font-family: courier new;
+  font-size: 9px;
+}
+
+#musicplayer:hover .play {
+  opacity: 1;
+  transition-delay: 0.6s;
+}
+</style>
+</head>
+<body>
+
+<div id="musicplayer">
+  <div class="roundthing">
+    <img src="https://xyz.crd.co/assets/images/gallery08/6f775f2c.png?v=f23459a0">
+  </div>
+  <div class="midline"></div>
+  <div class="play">
+    <div class="music-controls">
+      <div class="playy">►</div>
+      <div class="pausee">❚❚</div>
+    </div>
+    <div class="playtext">kill bill</div>
+  </div>
+  <audio id="tune" src="https://dl.dropbox.com/s/p23de4jn8gmwolk/Eng%20Lyrics.mp3"></audio>
+</div>
+
+<script>
+const audio = document.getElementById("tune");
+const playBtn = document.querySelector(".playy");
+const pauseBtn = document.querySelector(".pausee");
+
+playBtn.addEventListener("click", () => {
+  audio.play();
+  playBtn.style.display = "none";
+  pauseBtn.style.display = "inline";
+});
+
+pauseBtn.addEventListener("click", () => {
+  audio.pause();
+  pauseBtn.style.display = "none";
+  playBtn.style.display = "inline";
+});
+</script>
+
+</body>
+</html>
